@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import importlib.util
 import json
 import os
@@ -10,44 +11,39 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from tdesi import __version__
-from tdesi.export import (
-    build_design_rows,
-    read_candidates_csv,
-    write_design_csv,
-)
-from tdesi.reference import default_reference_dir, load_reference
-from tdesi.validation import validate_design_csv
+from tdesi.version import __version__
 
 _DELEGATED_COMMANDS: dict[str, tuple[str, str]] = {
     "init": (
-        "tdesi.commands.init_manifest",
+        "tdesi.cli.init_manifest",
         "Initialize a validated target manifest JSON from pMHC .cif/.pdb files",
     ),
     "atlas": (
-        "tdesi.commands.dock_atlas",
+        "tdesi.cli.dock_atlas",
         "Stage 1: build canonical STCRDab/RCSB germline dock atlas & WT-threaded twins",
     ),
     "design": (
-        "tdesi.commands.contrastive_design",
+        "tdesi.cli.contrastive_design",
         "Stage 2: contrastive CDR3 alpha+beta inverse folding & OLGA scoring",
     ),
     "cofold": (
-        "tdesi.commands.cofold_screen",
+        "tdesi.cli.cofold_screen",
         "Stage 3/4: prepare, run-local, score, and multi-engine rank-export co-folding",
     ),
     "runpod": (
-        "tdesi.commands.runpod",
+        "tdesi.cli.runpod",
         "Cloud GPU (RunPod): pod status, smoke test, and multi-GPU wave orchestration",
     ),
     "modal": (
-        "tdesi.commands.modal_cli",
+        "tdesi.cli.modal_cli",
         "Cloud GPU (Modal): launch packaged pMHC folding, OpenMM, MPNN, and co-folding apps",
     ),
 }
 
 
 def _cmd_info(args: argparse.Namespace) -> int:
+    from tdesi.reference import default_reference_dir, load_reference
+
     ref = load_reference(args.ref_dir)
     has_modal = importlib.util.find_spec("modal") is not None
     has_gemmi = importlib.util.find_spec("gemmi") is not None
@@ -83,6 +79,8 @@ def _cmd_info(args: argparse.Namespace) -> int:
 
 
 def _resolve_cli_reference(args: argparse.Namespace):
+    from tdesi.reference import load_reference
+
     ref = load_reference(args.ref_dir)
     manifest_path: Path | None = getattr(args, "manifest", None)
     if manifest_path is not None:
@@ -95,6 +93,9 @@ def _resolve_cli_reference(args: argparse.Namespace):
 
 
 def _cmd_assemble(args: argparse.Namespace) -> int:
+    from tdesi.export import build_design_rows, read_candidates_csv, write_design_csv
+    from tdesi.validation import validate_design_csv
+
     ref = _resolve_cli_reference(args)
     prefix = args.prefix
     candidates = read_candidates_csv(args.input_csv)
@@ -115,6 +116,8 @@ def _cmd_assemble(args: argparse.Namespace) -> int:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
+    from tdesi.validation import validate_design_csv
+
     ref = _resolve_cli_reference(args)
     report = validate_design_csv(
         args.design_csv,
@@ -265,7 +268,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if ref_dir_override is not None:
             os.environ["TDESI_REF_DIR"] = ref_dir_override
         mod_name, _ = _DELEGATED_COMMANDS[subcmd]
-        module = __import__(mod_name, fromlist=["main"])
+        module = importlib.import_module(mod_name)
         return int(module.main(sub_argv))
 
     parser = build_parser()

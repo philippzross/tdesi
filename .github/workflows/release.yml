@@ -1,0 +1,43 @@
+# Publishes sdist + wheel to PyPI via Trusted Publishing when a GitHub Release is published.
+# Setup: https://docs.pypi.org/trusted-publishers/using-a-publisher/
+
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  verify-tag:
+    name: Verify release tag matches tdesi/version.py
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version matches release tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG_VERSION=$(python3 -c "ns = {}; exec(open('src/tdesi/version.py').read(), ns); print(ns['__version__'])")
+          if [ "$TAG" != "$PKG_VERSION" ]; then
+            echo "Release tag ($GITHUB_REF_NAME -> $TAG) does not match src/tdesi/version.py ($PKG_VERSION)"
+            exit 1
+          fi
+
+  build:
+    needs: verify-tag
+    uses: ./.github/workflows/build.yml
+
+  pypi-publish:
+    name: Publish to PyPI (Trusted Publisher)
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

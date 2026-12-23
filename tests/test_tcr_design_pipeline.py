@@ -3125,7 +3125,7 @@ def test_run_cofold_screen_chunked_boltz2_resume_portable_paths_and_salvage(
 
     from tdesi.pipelines.cofold_screen import CofoldJobSpec
 
-    mod = _load_script_module("src/tdesi/commands/cofold_screen.py", "run_cofold_screen_testmod")
+    mod = _load_script_module("src/tdesi/cli/cofold_screen.py", "run_cofold_screen_testmod")
     out_dir = tmp_path / "run"
     inputs_dir = out_dir / "inputs" / "boltz2_xray"
     inputs_dir.mkdir(parents=True)
@@ -3264,7 +3264,7 @@ def test_run_cofold_screen_score_writes_per_engine_evaluated_json(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     mod = _load_script_module(
-        "src/tdesi/commands/cofold_screen.py", "run_cofold_screen_score_testmod"
+        "src/tdesi/cli/cofold_screen.py", "run_cofold_screen_score_testmod"
     )
     out_dir = tmp_path / "cofold"
     out_dir.mkdir(parents=True)
@@ -3431,7 +3431,7 @@ def test_runpod_ctl_wave_helpers_and_fail_fast_cleanup(
     import subprocess
     import tarfile
 
-    ctl = _load_script_module("src/tdesi/commands/runpod.py", "runpod_ctl_testmod")
+    ctl = _load_script_module("src/tdesi/cli/runpod.py", "runpod_ctl_testmod")
 
     # 1. Shard plan covers every job disjointly across pods x GPUs.
     jobs_raw = [
@@ -4357,7 +4357,7 @@ def test_run_cofold_screen_protenix_chunked_dry_run_and_exec(
     import types
 
     mod = _load_script_module(
-        "src/tdesi/commands/cofold_screen.py", "run_cofold_screen_protenix_mod"
+        "src/tdesi/cli/cofold_screen.py", "run_cofold_screen_protenix_mod"
     )
     out_dir = tmp_path / "run_px"
     inputs_dir = out_dir / "inputs" / "protenix"
@@ -5963,7 +5963,7 @@ def test_soft_chemical_degradation_tracking_and_optional_penalty() -> None:
 
 
 def test_run_contrastive_design_cli_step7_flags() -> None:
-    from tdesi.commands import contrastive_design as mod
+    from tdesi.cli import contrastive_design as mod
 
     parser = mod.build_parser()
     defaults = parser.parse_args(["--scaffolds-csv", "s.csv", "--out-dir", "o"])
@@ -6082,7 +6082,7 @@ def test_custom_target_end_to_end_200_designs(tmp_path: Path) -> None:
     )
 
     init_mod = _load_script_module(
-        "src/tdesi/commands/init_manifest.py", "init_target_manifest_cli"
+        "src/tdesi/cli/init_manifest.py", "init_target_manifest_cli"
     )
     target_pep = "SLLMWITQV"
     neg_pep = "SLLMWITQA"
@@ -6428,7 +6428,7 @@ def test_custom_target_zero_negative_controls_mhc_only(tmp_path: Path) -> None:
     from tdesi.pipelines.dock_atlas import build_dock_atlas, write_mmcif
 
     init_mod = _load_script_module(
-        "src/tdesi/commands/init_manifest.py", "init_target_manifest_mhc_only"
+        "src/tdesi/cli/init_manifest.py", "init_target_manifest_mhc_only"
     )
     target_pep = "KVAELVHFL"
     pos_cif = write_mmcif(
@@ -6566,11 +6566,11 @@ def test_init_target_manifest_validation_and_cli_defaults(tmp_path: Path) -> Non
     from tdesi.pipelines.dock_atlas import write_mmcif
 
     init_mod = _load_script_module(
-        "src/tdesi/commands/init_manifest.py", "init_target_manifest_val"
+        "src/tdesi/cli/init_manifest.py", "init_target_manifest_val"
     )
-    dock_cli = _load_script_module("src/tdesi/commands/dock_atlas.py", "build_dock_atlas_cli_s9")
+    dock_cli = _load_script_module("src/tdesi/cli/dock_atlas.py", "build_dock_atlas_cli_s9")
     cofold_cli = _load_script_module(
-        "src/tdesi/commands/cofold_screen.py", "run_cofold_screen_cli_s9"
+        "src/tdesi/cli/cofold_screen.py", "run_cofold_screen_cli_s9"
     )
 
     assert dock_cli.build_parser().parse_args([]).targets is None

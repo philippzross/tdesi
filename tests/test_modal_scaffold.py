@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tdesi.commands.modal_cli import MODAL_APPS, resolve_modal_app_path
+from tdesi.cli.modal_cli import MODAL_APPS, resolve_modal_app_path
 from tdesi.modal_apps.pmhc_defaults import parse_peptide_targets
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

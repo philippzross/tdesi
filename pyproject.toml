@@ -4,20 +4,35 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tdesi"
-version = "0.1.0"
+dynamic = ["version"]
 description = "General-purpose computational TCR design toolkit with cloud GPU support (Modal and RunPod)."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [
+    { name = "Phil Ross" },
+]
 dependencies = []
 keywords = ["tcr", "immunology", "protein-design", "pmhc", "boltz", "protenix", "modal", "runpod"]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Environment :: Console",
     "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
+
+[project.urls]
+Homepage = "https://github.com/philippzross/tdesi"
+Repository = "https://github.com/philippzross/tdesi"
+Documentation = "https://github.com/philippzross/tdesi/blob/main/docs/index.md"
+Issues = "https://github.com/philippzross/tdesi/issues"
+Changelog = "https://github.com/philippzross/tdesi/blob/main/docs/changelog.md"
 
 [project.optional-dependencies]
 modal = [
@@ -37,6 +52,9 @@ dev = [
 [project.scripts]
 tdesi = "tdesi.cli:main"
 
+[tool.hatch.version]
+path = "src/tdesi/version.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/tdesi"]
 
@@ -45,6 +63,9 @@ include = [
     "/src",
     "/tests",
     "/docs",
+    "/release-notes",
+    "/LICENSE",
+    "/CONTRIBUTING.md",
     "/README.md",
     "/pyproject.toml",
 ]
@@ -67,6 +88,7 @@ all = { features = ["modal", "structure", "dev"], solve-group = "default" }
 info = "tdesi info"
 test = "pytest -q"
 lint = "ruff check src/ tests/"
+check = { depends-on = ["lint", "test"] }
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

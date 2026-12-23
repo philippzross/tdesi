@@ -231,12 +231,15 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tdesi"
-version = "0.1.0"
+dynamic = ["version"]
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
 tdesi = "tdesi.cli:main"
+
+[tool.hatch.version]
+path = "src/tdesi/version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tdesi"]
