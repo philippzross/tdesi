@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pixi/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebooks & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Large downloaded datasets, checkpoints, structures, and local runs
+experiments/
+runs/
+*.pdb
+*.cif
+*.mmcif
+*.a3m
+*.xtc
+*.dcd
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.hdf5
+*.parquet
+*.tar.gz
+*.zip
+
+# Secrets, environment files, and private keys
+.env
+.env.*
+*.pem
+*.key
+id_runpod*

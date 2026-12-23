@@ -1,0 +1,7 @@
+allele,peptide,PDB entry,citation,notes
+HLA-A*02:01,LLLGIGILV,7ZUC,"Dolton et al., Cell 2023, doi:10.1016/j.cell.2023.06.020 (PMID: 37490916)","1.89 A X-ray HLA-A*02:01 9-mer pMHC; tumor-associated antigen; empirical control and unrelated decoy."
+HLA-A*02:01,CLGGLLTMV,3REW,"Simpson et al., Proc Natl Acad Sci U S A 2011, doi:10.1073/pnas.1108422109 (PMID: 22160697)","1.90 A X-ray HLA-A*02:01 9-mer pMHC (EBV LMP2A); empirical control and unrelated decoy."
+HLA-A*02:01,FLWGPRALV,1QEW,"Orth et al., PDB 1QEW (released 2003, unpublished)","2.20 A X-ray HLA-A*02:01 9-mer pMHC (MAGE-A3 271-279; verified 180/180 HLA-A*02:01 groove sequence); empirical control."
+HLA-A*02:01,GLMWLSYFV,3I6G,"Liu et al., J Infect Dis 2010, doi:10.1086/656315 (PMID: 20831383)","2.20 A X-ray HLA-A*02:01 9-mer pMHC (SARS-CoV M protein Mn2); empirical control."
+HLA-A*02:01,RLSSPLHFV,6EWC,"Mohammed et al., J Immunol Methods 2019, doi:10.1016/j.jim.2018.10.011 (PMID: 30365927)","3.20 A X-ray HLA-A*02:01 9-mer pMHC (non-phosphorylated RETREG2 peptide); empirical control."
+HLA-A*02:01,AMDLGIHKV,9X7U,"Wang et al., J Struct Biol 2026, doi:10.1016/j.jsb.2026.108371 (PMID: 42727733)","1.59 A X-ray HLA-A*02:01 9-mer pMHC (UTP20 D2661H neoantigen); high-resolution empirical control."

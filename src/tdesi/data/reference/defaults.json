@@ -1,0 +1,30 @@
+{
+  "scaffold_reference": {
+    "platform": "TCRAFT",
+    "citation": "Gaglione et al., Immunity 2026, 59(2):477-493.e9",
+    "doi": "10.1016/j.immuni.2026.01.001"
+  },
+  "constraints": {
+    "cdr3_min_length": 10,
+    "cdr3_max_length": 18,
+    "default_num_designs": 5,
+    "prefix_pattern": "^[a-z0-9-]+$",
+    "sample_id_format": "{prefix}_{epitope_number}_{rank}"
+  },
+  "hla_a0201_heavy_seq": "GSHSMRYFFTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASQRMEPRAPWIEQEGPEYWDGETRKVKAHSQTHRVDLGTLRGYYNQSEAGSHTVQRMYGCDVGSDWRFLRGYHQYAYDGKDYIALKEDLRSWTAADMAAQTTKHKWEAAHVAEQLRAYLEGTCVEWLRRYLENGKETLQRTDAPKTHMTHHAVSDHEATLRCWALSFYPAEITLTWQRDGEDQTQDTELVETRPAGDGTFQKWAAVVVPSGQEQRYTCHVQHEGLPKPLTLRWE",
+  "human_b2m_seq": "IQRTPKIQVYSRHPAENGKSNFLNCYVSGFHPSDIEVDLLKNGERIEKVEHSDLSFSKDWSFYLLYYTEFTPTEKDEYACRVNHVTLSQPKIVKWDRDM",
+  "default_unrelated_decoys": [
+    {
+      "decoy_id": "3REW",
+      "peptide": "CLGGLLTMV",
+      "pdb_id": "3REW",
+      "notes": "EBV LMP2A HLA-A*02:01 9-mer reference decoy (1.90 A X-ray)."
+    },
+    {
+      "decoy_id": "7ZUC",
+      "peptide": "LLLGIGILV",
+      "pdb_id": "7ZUC",
+      "notes": "Tumor-associated HLA-A*02:01 9-mer reference decoy (1.89 A X-ray)."
+    }
+  ]
+}
